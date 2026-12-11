@@ -1,0 +1,10 @@
+.venv
+.git
+.env*
+__pycache__
+*.sqlite3*
+*.private.txt
+backups
+data
+tests
+.pytest_cache

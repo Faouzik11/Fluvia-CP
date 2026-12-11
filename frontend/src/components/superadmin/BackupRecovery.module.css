@@ -1,0 +1,61 @@
+
+
+.backupStat {
+  border: 1px solid #e3ebe5;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 18px rgba(31, 65, 45, .035);
+}
+
+.backupStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.backupStat {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 15px;
+  border-color: #e2eae4;
+  border-radius: 14px;
+}
+
+.backupStat div {
+  display: grid;
+  gap: 4px;
+  color: #718078;
+  font-size: 12px;
+}
+
+.backupStat strong {
+  color: #26352d;
+  font-size: 13px;
+}
+
+.backupButton {
+  min-height: 36px;
+  padding: 0 13px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+.backupButton svg {
+  width: 18px;
+  height: 18px;
+}
+
+.backupActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+@media (max-width: 650px) {
+
+  .backupStats {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,73 @@
+FLUVIA — PAKET PRODUKSI
+
+Paket ini berisi Next.js, FastAPI, SQLite persisten, reverse proxy HTTPS Caddy,
+serta worker backup harian. Satu server Linux dengan Docker Compose diperlukan.
+FE/BE tidak dipublikasikan langsung: hanya proxy membuka port 80 dan 443.
+Alamat domain dan akun hosting belum tersedia pada 8 Desember 2026.
+
+1. Salin ketiga folder frontend, backend, dan deploy
+   dengan susunan yang sama ke server. Jangan menyalin node_modules, .venv,
+   .next Windows, atau file *.private.txt.
+2. Dari folder deploy, salin .env.example menjadi .env. Ganti DOMAIN dengan
+   domain milik sendiri. Atur DNS ke server dan izinkan port 80/443.
+3. Jalankan:
+   docker compose --env-file .env config --quiet
+   docker compose --env-file .env build
+4. Pada database BARU, buat akun server (password berbeda dari akun laptop):
+   docker compose --env-file .env run --rm --no-deps api python -m app.core.bootstrap --output /data/accounts.private.txt
+   Ambil kredensial melalui terminal server pribadi:
+   docker compose --env-file .env run --rm --no-deps api cat /data/accounts.private.txt
+   Simpan ke password manager dan jangan masukkan ke laporan/repository.
+   Bootstrap menolak menimpa akun yang sudah ada.
+5. Jalankan:
+   docker compose --env-file .env up -d
+   docker compose --env-file .env ps
+   docker compose --env-file .env logs --tail 100 api maintenance web proxy
+6. Buka https://DOMAIN. Uji login kedua peran, satu pesanan kecil yang disepakati
+   mitra, verifikasi pembayaran Admin, pembatalan pesanan uji yang belum dibayar,
+   dan unduh/uji backup. HTTPS hanya dapat diverifikasi setelah domain menunjuk
+   ke server. Cookie login produksi selalu Secure dan HttpOnly.
+
+ATURAN OPERASIONAL YANG DISETUJUI
+- DP 50% hanya untuk bibit; produk pendukung dibayar penuh di pembayaran pertama.
+- Hanya Admin memverifikasi pembayaran. Super Admin memiliki akses operasional
+  lain dan pengelolaan akun/backup.
+- Pembatalan pesanan dilakukan MANUAL, sebelum pembayaran diverifikasi.
+  Tidak ada tugas pembatalan otomatis. Admin meninjau antrean pesanan belum
+  dibayar secara rutin; stok dikembalikan sekali saat pembatalan.
+- WhatsApp dipakai untuk konfirmasi pesanan, pembayaran, dan pengiriman.
+- Harga, stok, kontak, alamat, dan nama Barokah Farm dikonfirmasi pemilik proyek.
+  Email kontak dikosongkan sampai mitra mempunyai email; identitas login .local
+  tetap dapat digunakan tanpa layanan email.
+
+DATA DAN BACKUP
+- Volume fluvia_data menyimpan database; fluvia_backups menyimpan backup harian.
+- Restart/rebuild container tidak menghapus kedua volume. Jangan menjalankan
+  docker compose down -v pada sistem berisi data.
+- Backup juga dapat dibuat/diunduh/uji dari akun Super Admin.
+- Backup tidak menyimpan sesi login aktif. Worker membersihkan sesi kedaluwarsa.
+- Salin backup rutin ke penyimpanan lain; dua volume pada satu server tidak
+  melindungi dari kehilangan seluruh server. FLUVIA_BACKUP_MIRROR bisa diarahkan
+  ke mount penyimpanan kedua. Tidak ada backup yang dihapus otomatis.
+
+PEMULIHAN SQLITE
+1. Pilih backup yang sudah lolos Uji Pemulihan dan hentikan api/maintenance/web.
+2. Buat database baru, tanpa menimpa database aktif:
+   python -m app.api.v1.backup backup.sqlite3 restored.sqlite3
+3. Simpan salinan database lama. Saat semua penulis sudah berhenti, letakkan
+   restored.sqlite3 sebagai fluvia.sqlite3 di volume data dengan pemilik UID 10001.
+4. Nyalakan kembali, cek /health/db dari jaringan internal, login, dan cocokkan
+   nomor serta nominal pesanan. Semua sesi harus login kembali.
+
+PEMBARUAN
+- Backup dahulu; simpan versi image/kode sebelumnya untuk rollback.
+- Build versi baru, lalu jalankan docker compose up -d. Jangan hapus volume.
+- Instal dependensi tepat dari package-lock.json dan requirements.lock.txt.
+- Jalur produksi paket ini memakai SQLite satu server. PostgreSQL tersedia
+  sebagai opsi terpisah; perlu skema, database uji pemulihan, dan alat pg_dump/
+  pg_restore/psql sebelum digunakan. Dockerfile SQLite tidak memasang alat tersebut.
+
+PENGUJIAN SUMBER
+- FE: npm ci; npm run lint; npm run build; npm run test:e2e
+- BE: python -m pip install -r requirements-dev.txt; python -m pytest -q
+- Pengujian otomatis memakai database sementara, bukan database mitra.

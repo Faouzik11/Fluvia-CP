@@ -1,0 +1,635 @@
+.page {
+  display: grid;
+  min-width: 0;
+  margin-top: 12px;
+  gap: 0;
+  color: #26352d;
+}
+
+.pageHeader {
+  display: grid;
+  min-height: 73px;
+  align-content: start;
+  gap: 0;
+  margin-bottom: 23px;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: #367b59;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.pageHeader h1 {
+  margin: 0;
+  color: #294d3d;
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.subtitle {
+  margin: 5px 0 0;
+  color: #79877e;
+  font-size: 13px;
+}
+
+.panel {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #e2eae4;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgb(36 67 47 / 4%);
+}
+
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 16px;
+}
+
+.searchBox {
+  display: flex;
+  min-width: 180px;
+  height: 36px;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border: 1px solid #e2eae4;
+  border-radius: 8px;
+  color: #8b988f;
+}
+
+.searchBox:focus-within {
+  border-color: #85b395;
+  box-shadow: 0 0 0 3px rgb(59 140 98 / 10%);
+}
+
+.searchBox svg,
+.resetButton svg,
+.emptyIcon svg,
+.dialogAvatar svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.searchBox input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #344a3f;
+  font: inherit;
+  font-size: 12px;
+}
+
+.searchBox input::placeholder {
+  color: #9aa79f;
+}
+
+.filters select,
+.pagination select {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid #e2eae4;
+  border-radius: 8px;
+  background: #fff;
+  color: #586a5f;
+  font: inherit;
+  font-size: 12px;
+}
+
+.filters select {
+  width: 140px;
+  min-width: 140px;
+  margin: 0;
+}
+
+.resetButton,
+.secondaryButton,
+.deleteButton,
+.primaryButton {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 12px;
+  border: 1px solid #dfe8e1;
+  border-radius: 8px;
+  background: #fff;
+  color: #65756a;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.resetButton:hover,
+.secondaryButton:hover {
+  background: #f5f8f5;
+}
+
+.feedbackList {
+  display: grid;
+  gap: 11px;
+}
+
+.feedbackCard {
+  display: block;
+  width: 100%;
+  min-height: 145px;
+  padding: 14px;
+  border: 1px solid #e2eae4;
+  border-radius: 11px;
+  background: #fff;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.feedbackCard:hover,
+.feedbackCard:focus-visible {
+  border-color: #b7cfbd;
+  box-shadow: 0 4px 14px rgb(36 67 47 / 7%);
+  outline: 0;
+}
+
+.cardHeader,
+.customer,
+.cardFooter {
+  display: flex;
+  align-items: center;
+}
+
+.cardHeader {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.customer {
+  min-width: 0;
+  gap: 9px;
+}
+
+.customer > span:last-child {
+  display: block;
+  min-width: 0;
+}
+
+.avatar {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  place-items: center;
+  border-radius: 50%;
+  background: #dcece2;
+  color: #287a52;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.customer strong,
+.customer small {
+  display: block;
+}
+
+.customer strong {
+  overflow: hidden;
+  color: #26352d;
+  font-size: 12px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.customer small {
+  margin-top: 3px;
+  color: #718078;
+  font-size: 12px;
+}
+
+.rating {
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: #fff5dc;
+  color: #a36d10;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.comment {
+  display: block;
+  margin: 11px 0;
+  color: #59685f;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.cardFooter {
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 9px;
+  border-top: 1px solid #edf1ed;
+  color: #718078;
+  font-size: 12px;
+}
+
+.statusBadge {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 7px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.statusBadge i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.newStatus {
+  background: #fff3d7;
+  color: #9b680d;
+}
+
+.reviewedStatus {
+  background: #e8f5ec;
+  color: #43835b;
+}
+
+.archivedStatus {
+  background: #f0f2f1;
+  color: #77847c;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 11px;
+  color: #718078;
+  font-size: 12px;
+}
+
+.paginationControls,
+.paginationControls label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pagination select {
+  height: 25px;
+  min-width: 55px;
+  width: auto;
+  margin: 0;
+  padding: 0 7px;
+}
+
+.paginationControls > button {
+  min-width: 25px;
+  height: 25px;
+  border: 1px solid #e2eae4;
+  border-radius: 6px;
+  background: #fff;
+  color: #66776c;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+}
+
+.paginationControls > button:disabled {
+  color: #b5beb8;
+  cursor: not-allowed;
+}
+
+.paginationControls > .currentPage {
+  border-color: #287c53;
+  background: #287c53;
+  color: #fff;
+}
+
+.emptyState {
+  display: grid;
+  min-height: 230px;
+  align-content: center;
+  justify-items: center;
+  border: 1px solid #edf1ed;
+  border-radius: 10px;
+  color: #95a299;
+  text-align: center;
+}
+
+.emptyIcon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 10px;
+  place-items: center;
+  border-radius: 50%;
+  background: #f0f5f0;
+  color: #75a084;
+}
+
+.emptyIcon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.emptyState strong {
+  color: #4a6052;
+  font-size: 13px;
+}
+
+.emptyState > span:last-child {
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+.backdrop {
+  position: fixed;
+  z-index: 1100;
+  inset: 0;
+  display: grid;
+  overflow: auto;
+  place-items: center;
+  padding: 24px;
+  background: rgb(26 39 31 / 42%);
+  backdrop-filter: blur(2px);
+}
+
+.detailDialog,
+.confirmDialog {
+  position: relative;
+  width: min(520px, 100%);
+  max-height: min(90vh, 760px);
+  overflow-y: auto;
+  padding: 24px;
+  border: 1px solid #e2eae4;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgb(15 33 22 / 24%);
+}
+
+.closeButton {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: #f3f6f3;
+  color: #627268;
+  cursor: pointer;
+  font: inherit;
+  font-size: 20px;
+}
+
+.dialogHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-right: 36px;
+}
+
+.dialogAvatar {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  place-items: center;
+  border-radius: 12px;
+  background: #eaf3ec;
+  color: #317b51;
+}
+
+.dialogAvatar svg {
+  width: 20px;
+  height: 20px;
+}
+
+.dialogHeader p {
+  margin: 0 0 3px;
+  color: #43805b;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.dialogHeader h2,
+.confirmDialog h2 {
+  margin: 0;
+  color: #294d3d;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.dialogHeader > div > span {
+  display: block;
+  margin-top: 4px;
+  color: #87948b;
+  font-size: 12px;
+}
+
+.dialogRating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 20px 0 12px;
+  color: #d6a440;
+  font-size: 17px;
+  letter-spacing: 0.04em;
+}
+
+.dialogRating strong {
+  color: #40594a;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+.detailDialog blockquote {
+  margin: 0;
+  padding: 14px 16px;
+  border-left: 3px solid #59a078;
+  border-radius: 0 8px 8px 0;
+  background: #f4f8f4;
+  color: #53645a;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.feedbackMeta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 14px;
+  border: 1px solid #e2eae4;
+  border-radius: 10px;
+}
+
+.feedbackMeta > div {
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  min-height: 56px;
+  padding: 10px 12px;
+}
+
+.feedbackMeta > div + div {
+  border-left: 1px solid #e2eae4;
+}
+
+.feedbackMeta > div > span {
+  color: #87948b;
+  font-size: 12px;
+}
+
+.feedbackMeta > div > strong {
+  color: #40594a;
+  font-size: 12px;
+}
+
+.feedbackMeta > div > .statusBadge {
+  width: fit-content;
+}
+
+.dialogActions,
+.confirmDialog footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.primaryButton {
+  border-color: #287c53;
+  background: #287c53;
+  color: #fff;
+}
+
+.primaryButton:hover {
+  background: #206b47;
+}
+
+.deleteButton {
+  border-color: #f1d5d4;
+  background: #fff;
+  color: #b94d4d;
+}
+
+.deleteButton:hover {
+  background: #fff5f4;
+}
+
+.confirmDialog {
+  width: min(420px, 100%);
+  padding: 30px;
+  text-align: center;
+}
+
+.deleteIcon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  margin: 0 auto 13px;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff0ef;
+  color: #bd5b58;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.confirmDialog p {
+  margin: 8px 0 0;
+  color: #7d8b81;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.confirmDialog footer {
+  justify-content: center;
+}
+
+@media (max-width: 760px) {
+  .filters {
+    flex-wrap: wrap;
+  }
+
+  .searchBox {
+    flex-basis: 100%;
+  }
+
+  .filters select {
+    flex: 1;
+  }
+}
+
+@media (max-width: 520px) {
+  .panel {
+    padding: 12px;
+  }
+
+  .pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .paginationControls {
+    flex-wrap: wrap;
+  }
+
+  .backdrop {
+    padding: 10px;
+  }
+
+  .detailDialog,
+  .confirmDialog {
+    padding: 18px;
+  }
+
+  .dialogActions {
+    flex-wrap: wrap;
+  }
+
+  .feedbackMeta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .feedbackMeta > div + div {
+    border-top: 1px solid #e2eae4;
+    border-left: 0;
+  }
+}

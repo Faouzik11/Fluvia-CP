@@ -1,0 +1,39 @@
+name: fluvia-predeploy-test
+services:
+  api:
+    build: ../backend
+    image: fluvia-api:local
+    environment:
+      FLUVIA_ENV: test
+      FLUVIA_DATA_DIR: /data
+      FLUVIA_BACKUP_DIR: /backups
+      FLUVIA_SECURE_COOKIE: "0"
+      FLUVIA_ALLOWED_ORIGINS: http://127.0.0.1:3180,http://localhost:3180
+    volumes:
+      - test_data:/data
+      - test_backups:/backups
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/db', timeout=5)"]
+      interval: 5s
+      timeout: 10s
+      retries: 12
+  web:
+    build:
+      context: ../frontend
+      args:
+        FLUVIA_API_URL: http://api:8000
+    image: fluvia-web:local
+    depends_on:
+      api:
+        condition: service_healthy
+  proxy:
+    image: caddy:2-alpine
+    ports:
+      - "127.0.0.1:3180:80"
+    volumes:
+      - ./Caddyfile.test:/etc/caddy/Caddyfile:ro
+    depends_on:
+      - web
+volumes:
+  test_data:
+  test_backups:

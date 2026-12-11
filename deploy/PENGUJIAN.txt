@@ -1,0 +1,35 @@
+MENJALANKAN ULANG PENGUJIAN FLUVIA
+
+Gunakan data sementara. Jangan arahkan FLUVIA_TEST_URL ke website produksi.
+
+BACKEND (dari folder backend)
+  python -m pip install -r requirements-dev.txt
+  python -m pytest -q
+Pada Windows dapat memakai .venv\Scripts\python.exe sebagai pengganti python.
+Fixture membuat database baru dalam direktori sementara dan tidak memakai
+database mitra. Cakupan dan langkah pengujian dijelaskan pada ../README.md.
+
+BROWSER (Docker Desktop/Engine harus aktif)
+1. Dari folder deploy:
+   docker compose -f compose.test.yaml build
+2. Hanya pada volume uji yang masih kosong, buat akun khusus uji:
+   docker compose -f compose.test.yaml run --rm --no-deps api python scripts/seed_test.py
+   Seeder menolak database yang sudah mempunyai akun. Jika lingkungan uji sudah
+   disiapkan, lewati langkah ini; tidak perlu menghapus atau mengisi ulang data.
+3. Jalankan stack uji terpisah:
+   docker compose -f compose.test.yaml up -d --wait
+4. Dari folder frontend:
+   npm ci
+   npm run test:e2e
+   Windows memakai Microsoft Edge yang sudah terpasang. Pada Linux pasang browser
+   uji terlebih dahulu: npx playwright install --with-deps chromium
+5. Hasil JSON dan screenshot ada di test-results. Enam tes dijalankan berurutan.
+   Tes membuat pesanan di volume test_data, bukan data mitra. Pengulangan sangat
+   sering dapat terkena rate limit; tunggu jendela pembatasan berakhir.
+6. Setelah selesai, dari deploy:
+   docker compose -f compose.test.yaml stop
+   Perintah ini mempertahankan volume uji. Jangan memakai konfigurasi produksi
+   untuk tes yang menulis pesanan.
+
+Pemeriksaan tambahan frontend: npm run lint; npm run typecheck; npm run build.
+Audit dependensi: npm audit; python -m pip_audit -r requirements.lock.txt.

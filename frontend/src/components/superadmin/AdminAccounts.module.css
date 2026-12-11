@@ -1,0 +1,78 @@
+
+
+.textButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid #dfe9e1;
+  border-radius: 7px;
+  background: #fff;
+  color: #42604c;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 9px 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.textButton:hover {
+  background: #f0f7f1;
+}
+
+.textButton {
+  padding: 6px 9px;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #263d30;
+}
+
+.avatar {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border-radius: 9px;
+  background: #eaf5ed;
+  color: #328657;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.badgeMuted {
+  display: inline-block;
+  width: fit-content;
+  padding: 5px 9px;
+  border-radius: 5px;
+  background: #e9f5ec;
+  color: #368457;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.badgeMuted {
+  background: #f2f3f2;
+  color: #89968c;
+}
+
+.help {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #edf7ef;
+  color: #397052;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.dialogDescription {
+  margin: 0 0 18px;
+  color: #8a9b8e;
+  font-size: 12px;
+}

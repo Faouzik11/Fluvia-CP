@@ -1,0 +1,15 @@
+DATA YANG DIKONFIRMASI PEMILIK PROYEK — 8 DESEMBER 2026
+
+Nama mitra: Barokah Farm
+WhatsApp: 082249741795 / 6282249741795
+Alamat: Jl. KH Abdul Rozak, Kp. Pedurenan, RT 03/RW 11, Kel. Jatiluhur, Kec. Jatiasih, Kota Bekasi.
+Bibit patin 3/5 inci (0,6 inci): Rp90/ekor, minimum 20.000 ekor, kelipatan 20.000,
+stok awal 1.000.000 ekor.
+Pemilik proyek menyatakan harga/stok produk pendukung pada katalog juga sudah
+sesuai mitra. Sumber seed: app/api/v1/produk_awal.json.
+
+DP bibit: 50%. Produk pendukung dibayar penuh pada pembayaran pertama.
+Pembatalan: manual oleh pengelola; tidak ada pembatalan otomatis berdasarkan waktu.
+Verifikasi pembayaran: hanya Admin. Super Admin tetap dilarang melalui API.
+Email kontak publik dikosongkan karena belum diberikan.
+Hosting dan domain: belum tersedia; tidak ada pembelian atau publikasi dilakukan.
